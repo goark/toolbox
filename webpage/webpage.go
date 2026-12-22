@@ -24,7 +24,11 @@ type Webpage struct {
 	Published   *time.Time `json:"published,omitempty"`
 }
 
-const userAgent = "github.com/goark/toolbox" // User-Agent for web requests
+var userAgent = "" // User-Agent for web requests
+
+func init() {
+	userAgent = strings.Join([]string{webinfo.DefaultUserAgent(), "toolbox/1.0 (+https://github.com/goark/toolbox)"}, " ")
+}
 
 // ReadPage function reads web page from URL, and analysis information.
 func ReadPage(ctx context.Context, urlStr string) (link *Webpage, err error) {
